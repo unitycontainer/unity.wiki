@@ -34,13 +34,24 @@ So, think about it as a ``RegisteredType`` and ``MappedTo`` type. If you look at
 ```C#
 container.RegisterType<ILogger, MockLogger>(new ContainerControlledLifetimeManager());
 ```
-``ILogger`` - is a registered type and ContainerControlledLifetimeManager is associated with this type. It would also apply to any ``InjectionMembers`` you provide during registration. In this example:
+``ILogger`` - is a registered type and ContainerControlledLifetimeManager is associated with this type, as well ad any ``InjectionMembers`` you provide during registration. 
+
+## Breaking changes
+
+This release breaks a lot of registrations. Anything relaying on TypeTo being registered in mappings will fail. For example:
 ```C#
-container.RegisterType<ILogger, MockLogger>(new ContainerControlledLifetimeManager(), new InjectionConstructor());
+container.RegisterType<ILogger, MockLogger>(new ContainerControlledLifetimeManager());
+
+Assert.AreSame( container.Resolve<ILogger>(), container.Resolve<MockLogger>()) <-- Will fail now
 ```
+ This could be easily fixed by slightly modifying how types are registered. If you want TypeTo to be available independently you could register it like this:
+```C#
+container.RegisterType<MockLogger>(new ContainerControlledLifetimeManager());
+container.RegisterType<ILogger, MockLogger>();
 
- 
+Assert.AreSame( container.Resolve<ILogger>(), container.Resolve<MockLogger>()) <-- Passes
+```
+This applies to anything you registering with the type: factories, injection members, interceptors, etc.
 
 
 
-So running either 
