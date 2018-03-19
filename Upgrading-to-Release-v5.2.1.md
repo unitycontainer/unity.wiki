@@ -34,7 +34,7 @@ So, think about it as a ``RegisteredType`` and ``MappedTo`` type. If you look at
 ```C#
 container.RegisterType<ILogger, MockLogger>(new ContainerControlledLifetimeManager());
 ```
-``ILogger`` - is a registered type and ContainerControlledLifetimeManager is associated with this type, as well ad any ``InjectionMembers`` you provide during registration. 
+``ILogger`` - is a registered type and ContainerControlledLifetimeManager is associated with this type, as well as any ``InjectionMembers`` you provide during registration. 
 
 ## Breaking changes
 
