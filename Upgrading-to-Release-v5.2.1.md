@@ -53,5 +53,23 @@ Assert.AreSame( container.Resolve<ILogger>(), container.Resolve<MockLogger>()) <
 ```
 This applies to anything you registering with the type: factories, injection members, interceptors, etc.
 
+## Fixing
 
+With some creative searching and sorting these breaking registrations could be identified statically, without running the code. The key is to look for registrations with same TypeTo type. If you see multiple registrations registering same type as implementation type and at least one of them has non transient lifetime it is a good indicator that it might fail after update:
+```C#
+container.RegisterType<ILogger, Logger>(new ContainerControlledLifetimeManager());
+...
+container.RegisterType<IOtherLogger, Logger>();
+```
+To fix just add individual registration for implementation type with proper lifetime manager like so:
+```C#
+container.RegisterType<Logger>(new ContainerControlledLifetimeManager());
+...
+container.RegisterType<ILogger, Logger>();
+...
+container.RegisterType<IOtherLogger, Logger>();
+```
+Make sure it is registered before other mappings.
+
+ 
 
