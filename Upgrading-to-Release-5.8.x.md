@@ -64,7 +64,14 @@ Returned result is different! Adding registration for IFoo changes enumerable ty
 
 ## Breaking change
 
-Sometimes you do want Unity to ignore a generic when it resolves collection similar to how it deals with ``Lazy`` and ``Func``. Suppose in example above you want Unity to resolve all four of IService instances wrapped in ``IFoo``.
+Sometimes you do want Unity to ignore a generic when it resolves collections similar to how it deals with ``Lazy`` and ``Func``. Suppose in example above you want Unity to resolve all four of IService instances wrapped in ``IFoo``.
 To do so you would have to make ``IFoo<>`` a **Built-In** type of the container.
 
-It could be simply done by creating either [IBuildPlanCreatorPolicy](https://github.com/unitycontainer/examples/blob/master/src/Extending%20Unity/BuildPlanCreator/FooBuildPlanCreatorPolicy.cs) or [IBuildPlanPolicy](https://github.com/unitycontainer/examples/blob/master/src/Extending%20Unity/BuildPlan/FooBuildPlanPolicy.cs) factories. For examples of how it should be done please follow [this link](https://github.com/unitycontainer/examples/tree/master/src/Extending%20Unity).
+It could be simply done by creating either [IBuildPlanCreatorPolicy](https://github.com/unitycontainer/examples/blob/master/src/Extending%20Unity/BuildPlanCreator/FooBuildPlanCreatorPolicy.cs) or [IBuildPlanPolicy](https://github.com/unitycontainer/examples/blob/master/src/Extending%20Unity/BuildPlan/FooBuildPlanPolicy.cs) factories. 
+There are just a few steps you need to follow:
+- Create factory for the generic (See example for [IBuildPlanCreatorPolicy](https://github.com/unitycontainer/examples/blob/master/src/Extending%20Unity/BuildPlanCreator/FooBuildPlanCreatorPolicy.cs) or [IBuildPlanPolicy](https://github.com/unitycontainer/examples/blob/master/src/Extending%20Unity/BuildPlan/FooBuildPlanPolicy.cs) )
+- Create and extension to get access to Unity internal policies and register your factory (See example [IBuildPlanCreatorPolicy](https://github.com/unitycontainer/examples/blob/master/src/Extending%20Unity/BuildPlanCreator/FooUnityExtension.cs) or  [IBuildPlanPolicy](https://github.com/unitycontainer/examples/blob/master/src/Extending%20Unity/BuildPlan/FooUnityExtension.cs))
+- Register your extension with ``UnityContainer``
+
+
+For examples of how it should be done please follow [this link](https://github.com/unitycontainer/examples/tree/master/src/Extending%20Unity).
