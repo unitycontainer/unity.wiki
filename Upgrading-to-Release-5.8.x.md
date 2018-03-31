@@ -1,12 +1,24 @@
-### Problem
-Unity has build in support for IEnumerable, Array, and Lazy. Theoretically it should be able to distinguish these types and properly resolve them individually and in combination. Unfortunately it did not do so.
+# Upgrading to Unity 5.8.x
+
+Unity 5.8.0 adds support for nesting generic types when resolving collections (arrays and enumerables). 
+
+## Problem
+
+Unity has build in support for ``IEnumerable<>``, ``Array`` ( ``type[]`` ), ``Func<>``, and ``Lazy<>``. Theoretically it should be able to recognize these types and properly resolve them individually and in combination. Unfortunately it did not do so. For example if you registered several interfaces like this:
 ```C#
-container.Resolve<Lazy<IEnumenrable<type>>>  - will resolve correctly
-container.Resolve<IEnumenrable<Lazy<type>>>  - will resolve empty
+RegisterType<IService, Service>("1");
+RegisterType<IService, Service>("2");
+RegisterType<IService, Service>("3");
+RegisterType<IService, Service>();
+```
+resolving enumerable in combination with generic will resolve incorrectly:
+```C#
+Resolve<Lazy<IEnumenrable<type>>>  - resolve correctly
+Resolve<IEnumenrable<Lazy<type>>>  - resolve empty 
 ```
 
-### Fix
-This release fixes resolution of collections of generic and array types and Lazy collections of items. This will now work fine:
+## The Fix
+Release v5.8.0 fixes resolution of collections of generic and array types and Lazy collections of items. This will now work fine:
 ```C#
 Resolve<Lazy<IEnumenrable<type>>>
 Resolve<IEnumenrable<Lazy<type>>>
@@ -21,31 +33,34 @@ Resolve<Lazy<Func<IService>>[]>()
 Resolve<Func<Lazy<IService>>[]>()
 ```
 
-The logic behind resolving collections is to find enumerable type and get all registrations for it no matter how deep in generics tree. Enumerated type could be:
+The logic behind resolving collections is to find type to enumerate and get all registrations for it no matter how deep in generics tree. Enumerated type could be:
 - Non generic (Constructed Generic) type
-- Explicitly registered with container type
+- Explicitly registered type
 
-So, in this example 
+So, in this example
 ```C#
-RegisterType<IService, Service>("1", new ContainerControlledLifetimeManager());
-RegisterType<IService, Service>("2", new ContainerControlledLifetimeManager());
-RegisterType<IService, Service>("3", new ContainerControlledLifetimeManager());
+RegisterType<IService, Service>("1");
+RegisterType<IService, Service>("2");
+RegisterType<IService, Service>("3");
 RegisterType<IService, Service>();
 
 Resolve<IEnumerable<Func<Lazy<IService>>>>();
 ```
-enumerable will return four instances of method which returns ``Lazy<IService>``. But in this example:
+Unity will recognize ``IService`` as registered type and enumerate four instances of ``Func<Lazy<IService>>``. 
+
+But if you look at this example:
 
 ```C#
-RegisterType<IService, Service>("1", new ContainerControlledLifetimeManager());
-RegisterType<IService, Service>("2", new ContainerControlledLifetimeManager());
-RegisterType<IService, Service>("3", new ContainerControlledLifetimeManager());
+RegisterType<IService, Service>("1");
+RegisterType<IService, Service>("2");
+RegisterType<IService, Service>("3");
 RegisterType<IService, Service>();
 
-RegisterInstance(new Lazy<IService>(() => new Service()));  <-- note this registraton
+RegisterType(typeof(IFoo<>), typeof(Foo<>));  <-- note this registraton
 
-Resolve<IEnumerable<Func<Lazy<IService>>>>();
+Resolve<IEnumerable<IFoo<IService>>>();
 ```
+Returned result is different! Adding registration for IFoo changes enumerable type to IFoo. This resolution will only return one item.
 
-Enumerable will return only one item.
+## Breaking change
 
