@@ -24,7 +24,8 @@ everything is simple. Registered type is ``SomeType`` and Unity will resolve it 
 
 ### Mapping registration
 
-When type is registered as a mapping between interface and a type like this:
+This is the most common scenario for dependency injection using Unity. It involves registering a mapping between types such as an interface or a base class and a corresponding concrete class that implements or inherits from it.
+When type is registered as a mapping:
 ```C#
 RegisterType<IService, SomeType>();
 ```
@@ -46,7 +47,7 @@ Now, if you want to assign a lifetime to this registration like this:
 ```C#
 RegisterType<IService, Service>(new ContainerControlledLifetimeManager());
 ```
-it will tell Unity to resolve ``IService`` as usual and store result in ``ContainerControlledLifetimeManager``. So next time you call ``Resolve<IService>`` Unity will locate registration for ``IService`` and check if ``ContainerControlledLifetimeManager`` has instance already stored in it. If yes, it will simply return that instance.
+it tells Unity to resolve ``IService`` as usual and store result in ``ContainerControlledLifetimeManager``. So next time you call ``Resolve<IService>`` Unity will locate registration for ``IService`` and check if associated ``ContainerControlledLifetimeManager`` has instance already stored in it. If yes, it will simply return that instance.
 
 
 
