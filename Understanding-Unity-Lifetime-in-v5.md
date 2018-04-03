@@ -23,7 +23,7 @@ When type is registered as a mapping between interface and a type like this:
 ```C#
 RegisterType<IService, SomeType>();
 ```
-Registered type (used to be called ``FromType``) is always the first in the sequence ``IService``. Registration like this tells Unity that when ``ISerive`` is requested it should resolve it as ``SomeType`` and return as ``ISerive``. 
+**Registered** type (used to be called **From** type) is always the first in the sequence ``IService``. Registration like this tells Unity that when ``ISerive`` is requested it should resolve it as ``SomeType`` and return as ``ISerive``. 
 When next time you call ``Resolve<ISerive>()`` Unity performs following tasks:
 
 - Checks if ``SomeType`` is registered and if yes, resolves that registration
