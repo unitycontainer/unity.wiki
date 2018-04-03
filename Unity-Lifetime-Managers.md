@@ -40,8 +40,8 @@ RegisterInstance(new OtherService());                                      <-- O
 
 ## SingletonLifetimeManager
 
-The **SingletonLifetimeManager** lifetime manager created globally available singletons. No matter where it is registered (any child container) it is always stored in root container and globally available in children tree.
-Any Unity container tree (parent and all the children) is guaranteed to have only one global singleton and overriding registration on root and any child container will override it everywhere.
+The **SingletonLifetimeManager** lifetime manager creates globally available singletons. No matter where it is registered (any child container) it is always stored in root container and globally available in children tree.
+Any Unity container tree (parent and all the children) is guaranteed to have only one global singleton for the registered type and overriding registration on root or any child container will override it everywhere.
 
 
 ## ExternallyControlledLifetimeManager. 
