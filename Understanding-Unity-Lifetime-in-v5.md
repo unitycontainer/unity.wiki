@@ -12,12 +12,17 @@ When you register an existing object using the ``RegisterInstance`` method, the 
 
 ## How registering lifetime works
 
-Unity uses concepts of **Registered** type and **MappedTo** type.
+Unity uses concepts of **Registered** type and **MappedTo** type. Depending if registration is a mapping or just single type registration Unity behaves differently
+
+### Single type registration
+
 When type is registered like this:
 ```C#
 RegisterType<SomeType>(new ContainerControlledLifetimeManager());
 ```
 everything is simple. Registered type is ``SomeType`` and Unity will resolve it as container controlled singleton.
+
+### Mapping registration
 
 When type is registered as a mapping between interface and a type like this:
 ```C#
@@ -43,5 +48,5 @@ RegisterType<IService, Service>(new ContainerControlledLifetimeManager());
 ```
 it will tell Unity to resolve ``IService`` as usual and store result in ``ContainerControlledLifetimeManager``. So next time you call ``Resolve<IService>`` Unity will locate registration for ``IService`` and check if ``ContainerControlledLifetimeManager`` has instance already stored in it. If yes, it will simply return that instance.
 
-In other words, in registered mapping, lifetime container is always associated with **Registered** (**From**) type. 
+
 
