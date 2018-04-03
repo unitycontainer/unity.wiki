@@ -15,7 +15,7 @@ RegisterType<IService, Service>();
 
 ## ContainerControlledTransientManager
 For this lifetime manager Unity creates and returns a new instance of the requested type for each call to the **Resolve** method. This lifetime manager is similar to **TransientManager** with the only difference that it holds reference to each created disposable instance and disposes these when container is disposed.
-This manager is useful when used in session based designs with child container associated with session. 
+This manager is useful when used in session based designs with child container associated with the session. 
 
 
 ## ContainerControlledLifetimeManager
