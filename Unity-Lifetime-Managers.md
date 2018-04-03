@@ -43,5 +43,19 @@ RegisterType<IService, Service>(new HierarchicalLifetimeManager());      <-- ISe
 RegisterInstance(new OtherService(), new HierarchicalLifetimeManager()); <-- OtherService is a per child singleton
 ```
 
+## PerResolveLifetimeManager. 
 
+For this lifetime manager the behavior is like a **TransientLifetimeManager**, but also provides a signal to the default build plan, marking the type so that instances are reused across the build-up object graph. In the case of recursion, the singleton behavior applies where the object has been registered with the **PerResolveLifetimeManager**.
+
+
+## PerThreadLifetimeManager. 
+
+For this lifetime manager Unity returns, on a per-thread basis, the same instance of the registered type or object each time you call the **Resolve** method or when the dependency mechanism injects instances into other classes. This lifetime manager effectively implements a singleton behavior for objects on a per-thread basis. **PerThreadLifetimeManager** returns different objects from the container for each thread.
+
+If you registered a type mapping using configuration or using the **RegisterType** method, Unity creates a new instance of the registered type the first time the type is resolved in a specified thread, either to answer a call to the **Resolve** method for the registered type or to fulfill a dependency while resolving a different type. Subsequent resolutions on the same thread return the same instance.
+
+
+## ExternallyControlledLifetimeManager. 
+
+The **ExternallyControlledLifetimeManager** type provides generic support for externally managed lifetimes. This lifetime manager allows you to register type mappings and existing objects with the container so that it maintains only a weak reference to the instance it registers or creates when you call the **Resolve** method or when the dependency mechanism injects instances into other classes based on attributes or constructor parameters within that class. This allows other code to maintain the object in memory or dispose it and enables you to maintain control of the lifetime of existing objects or allow some other mechanism to control the lifetime. Using the **ExternallyControlledLifetimeManager** enables you to create your own custom lifetime managers for specific scenarios. Unity returns the same instance of the registered type or object each time you call the **Resolve** method or when the dependency mechanism injects instances into other classes. However, since the container does not hold onto a strong reference to the object after it creates it, the garbage collector can dispose of the object if no other code is holding a strong reference to it.
 
