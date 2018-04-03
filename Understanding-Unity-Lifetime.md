@@ -18,15 +18,30 @@ When type is registered like this:
 RegisterType<SomeType>(new ContainerControlledLifetimeManager());
 ```
 everything is simple. Registered type is ``SomeType`` and Unity will resolve it as container controlled singleton.
-If you register your type as a mapping between interface and a type like this:
+
+When type is registered as a mapping between interface and a type like this:
 ```C#
 RegisterType<IService, SomeType>();
 ```
-Now registered type (used to be called ``FromType``) is ``IService``. Registration like this tells Unity that when ``ISerive`` is requested it should resolve it as ``SomeType`` and return it as ``ISerive``. 
+Registered type (used to be called ``FromType``) is always the first in the sequence ``IService``. Registration like this tells Unity that when ``ISerive`` is requested it should resolve it as ``SomeType`` and return as ``ISerive``. 
 When next time you call ``Resolve<ISerive>()`` Unity performs following tasks:
 
-- Checks if ``SomeType`` is registered and if yes, resolve that registration
+- Checks if ``SomeType`` is registered and if yes, resolves that registration
 - If ``SomeType`` is not registered Unity creates it and returns to the caller
 
 In the example above ``SomeType`` is registered as a container controlled singleton, so it will always resolve the same instance.
+
+In this example:
+```C#
+RegisterType<IService, Service>();
+```
+registered type ``IService`` is mapped to type ``Service``. No lifetime manager is provided so every time ``IService`` is created Unity constructs a new ``Service`` object and returns it as ``IService`` to the caller.
+
+Now, if you want to assign a lifetime to this registration like this:
+```C#
+RegisterType<IService, Service>(new ContainerControlledLifetimeManager());
+```
+it will tell Unity to resolve ``IService`` as usual and store result in ``ContainerControlledLifetimeManager``. So next time you call ``Resolve<IService>`` Unity will locate registration for ``IService`` and check if ``ContainerControlledLifetimeManager`` has instance already stored in it. If yes, it will simply return that instance.
+
+In other words, in registered mapping, lifetime container is always associated with **Registered** (**From**) type. 
 
