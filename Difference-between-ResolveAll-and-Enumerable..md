@@ -8,7 +8,7 @@ RegisterType(typeof(IService), typeof(Service1), "Name-2");
 RegisterType(typeof(IService), typeof(Service1), "Name-3");
 RegisterType(typeof(IService), typeof(Service1), "Name-4");
 ```
-When calling ``ResolveAll<IService>`` (``Resolve<IService[]>``) Unity will return only 4 items. These with 'Name-x'.
+When calling ``ResolveAll<IService>`` (``Resolve<IService[]>``) Unity would only return 4 items. These with 'Name-x'.
 
 ## IEnumerable
 
