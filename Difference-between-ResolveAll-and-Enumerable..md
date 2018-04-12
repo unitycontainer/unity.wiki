@@ -12,5 +12,6 @@ When calling ``ResolveAll<IService>`` (``Resolve<IService[]>``) Unity would only
 
 ## IEnumerable
 
-Above behavior does not work in all the cases so support for ``IEnumerable<>`` has been added. As opposed to ResolveAll resolving ``Resolve<IEnumerable<SomeType>>()`` will return all registrations satisfying ``IServece`` type. So in example above it will return all 5 objects.
+Above behavior does not work in all the cases so support for ``IEnumerable<>`` has been added. As opposed to ResolveAll resolving ``Resolve<IEnumerable<SomeType>>()`` will return all registrations satisfying ``IServece``. 
+So in example above it will return all 5 objects.
 
