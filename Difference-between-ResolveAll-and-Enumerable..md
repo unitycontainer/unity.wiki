@@ -1,6 +1,6 @@
 ## ResolveAll
 
-Historically Unity did not natively support resolving enumerable. It supported resolving arrays of dependencies but only if these where registered with name provided. Consider this example:
+Historically Unity did not natively support resolving enumerable. It supported resolving arrays of dependencies but only if these where registered with name. Consider this example:
 ```C#
 RegisterType(typeof(IService), typeof(Service));
 RegisterType(typeof(IService), typeof(Service),  "Name-1");
