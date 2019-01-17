@@ -10,13 +10,14 @@ Intercepting Calls to Objects
 
 ### The Types of Objects Unity Can Create
 
-You can use the Unity container to generate instances of any object that has a public constructor (in other words, objects that you can create using the new operator), without registering a type or a mapping for that type with the container. When you call the ``Resolve`` method and specify a type that is not registered, the container simply calls the constructor for that type and returns the result.
+You can use the Unity container to generate instances of any object that has a public constructor (in other words, objects that you can be creates using the new operator), without registering a type or a mapping for that type with the container. When you call the ``Resolve`` method and specify a type that is not registered, the container simply calls the constructor for that type and returns the result.
 
 If any public members of the type (Field or Property) is decorated with [Dependency] attribute Unity will recognize it and will inject it with resolved value. 
 
-Unity exposes a methods named ``RegisterType`` and ``RegisterInstance`` that you can use to register instances, types and mappings with the container. It also provides a Resolve method that causes the container to build an instance of the type you specify. The lifetime of the object it builds corresponds to the lifetime manager you provide in the parameters of the method. If you do not specify a value for the lifetime, the container creates a new instance on each call to Resolve. For more information see Registering Types and Type Mappings.
+Unity exposes a methods named ``RegisterType`` that you can use to register types and mappings with the container. It also provides a ``Resolve`` method that causes the container to build an instance of the type you specify. The lifetime of the object it builds corresponds to the lifetime manager you provide during registration. If you do not specify a value for the lifetime, the container creates a new instance on each call to Resolve. For more information see Registering Types and Type Mappings.
 
 ### Registering Existing Types and Object Instances
+
 Unity exposes a method named RegisterInstance that you can use to register existing instances with the container. When you call the Resolve method, the container returns the existing instance during that lifetime. If you do not specify a value for the lifetime, the instance has a container-controlled lifetime, which means that it effectively becomes a singleton instance. For more information see Creating Instance Registrations.
 
 ### Managing the Lifetime of Objects
