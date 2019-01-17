@@ -6,5 +6,3 @@ Application Design Concepts with Unity. This topic explains how Unity can help y
 * Understanding Lifetime Managers. This topic describes the way that Unity manages the lifetime of objects it creates, and how you can use the lifetime managers included with Unity.
 * Using Container Hierarchies. This topic explains how you can use a hierarchy of nested Unity containers to achieve finely grained control over the configuration of Unity and manage this configuration at run time.
 * For information on how to configure Unity, see Configuring Unity.
-
-Unity ships as both source code and signed binary assemblies. You can use the signed assemblies directly. If you intend to compile the source code, see Target Audience and System Requirements.
