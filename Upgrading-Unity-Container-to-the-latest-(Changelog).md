@@ -1,4 +1,4 @@
-# Upgrading Unity Container (Changelog)
+# Upgrading Unity Container
 
 This document contains a list of breaking changes and noteworthy issues. At this time the list is not complete. If you discover an issue while upgrading that is not covered here please open an issue or, preferrably, issue a pull request. You can clone the wiki to do that.
 
